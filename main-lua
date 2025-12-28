@@ -1,0 +1,87 @@
+-- Full Black Loading Screen with Countdown (10 Minutes)
+
+local Players = game:GetService("Players")
+local StarterGui = game:GetService("StarterGui")
+local player = Players.LocalPlayer
+
+-- Try to hide top bar / leave option
+pcall(function()
+    StarterGui:SetCore("TopbarEnabled", false)
+end)
+pcall(function()
+    StarterGui:SetCore("ResetButtonCallback", false)
+end)
+
+local guiParent = player:WaitForChild("PlayerGui")
+
+-- ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "BrainrotLoadingScreen"
+screenGui.IgnoreGuiInset = true
+screenGui.ResetOnSpawn = false
+screenGui.Parent = guiParent
+
+-- Black background
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromScale(1, 1)
+frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+frame.BorderSizePixel = 0
+frame.Parent = screenGui
+
+-- Main text
+local textLabel = Instance.new("TextLabel")
+textLabel.Size = UDim2.fromScale(1, 0.8)
+textLabel.Position = UDim2.fromScale(0, 0)
+textLabel.BackgroundTransparency = 1
+textLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+textLabel.Font = Enum.Font.Gotham
+textLabel.TextSize = 18
+textLabel.TextWrapped = true
+textLabel.TextXAlignment = Enum.TextXAlignment.Center
+textLabel.TextYAlignment = Enum.TextYAlignment.Center
+textLabel.Text = [[
+PREPARING SCRIPT FEATURES
+
+DUPLICATE 70MS BRAINROT
+SPAWNER BRAINROT
+ANTI HIT
+DESYNC STEALER
+AUTO JOINER
+]]
+textLabel.Parent = frame
+
+-- Countdown text
+local timerLabel = Instance.new("TextLabel")
+timerLabel.Size = UDim2.fromScale(1, 0.2)
+timerLabel.Position = UDim2.fromScale(0, 0.8)
+timerLabel.BackgroundTransparency = 1
+timerLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+timerLabel.Font = Enum.Font.GothamBold
+timerLabel.TextSize = 16
+timerLabel.TextXAlignment = Enum.TextXAlignment.Center
+timerLabel.TextYAlignment = Enum.TextYAlignment.Center
+timerLabel.Parent = frame
+
+-- ZIndex
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+frame.ZIndex = 10
+textLabel.ZIndex = 11
+timerLabel.ZIndex = 11
+
+-- Countdown logic (10 minutes)
+local totalTime = 600
+
+for remaining = totalTime, 0, -1 do
+    local minutes = math.floor(remaining / 60)
+    local seconds = remaining % 60
+    timerLabel.Text = string.format("Time remaining: %02d:%02d", minutes, seconds)
+    task.wait(1)
+end
+
+-- Remove loading screen
+screenGui:Destroy()
+
+-- Re-enable top bar after loading (optional)
+pcall(function()
+    StarterGui:SetCore("TopbarEnabled", true)
+end)
